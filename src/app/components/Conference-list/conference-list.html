@@ -1,5 +1,8 @@
-<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
+<section class="section-card conf-section"
+         style="--accent: #0f766e; --accent-soft: #e0f7f5">
+
   <div class="section-body">
+
     <div class="conf-header">
       <div class="section-icon">📅</div>
       <div>
@@ -8,36 +11,68 @@
       </div>
     </div>
 
-    <!-- Aucune conférence enregistrée -->
-
+    <!-- Message si la liste est vide -->
+    @if (filteredConferences.length === 0) {
       <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
+    }
 
-      <!-- Two-way data binding : la saisie met à jour searchTerm et la liste se filtre -->
-      <input
-        class="search"
-        type="text"
-        placeholder="Taper le titre de la conférence"
+    <!-- Recherche -->
+    <input
+      class="search"
+      type="text"
+      placeholder="Taper le titre de la conférence"
+      [value]="searchTerm"
+      (input)="searchTerm = $any($event.target).value"
+    />
 
-      />
+    <!-- Liste des conférences -->
+    <div class="grid">
 
-      <div class="grid">
-          <article class="conf-card" >
-            <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
-            <h3>Conf TITLE</h3>
+      @for (conf of filteredConferences; track conf.id) {
 
-            <!-- Pipe date : formatage de la date -->
-            <p><strong>Date :</strong> </p>
-            <p><strong>Lieu :</strong> </p>
-            <p><strong>Places restantes :</strong></p>
+        <article class="conf-card">
 
+          <h3>{{ conf.title }}</h3>
 
-              <p class="details"></p>
-              <p class="details">Participants : </p>
-            <button
-              class="btn">
-              S'inscrire
-            </button>
-          </article>
-      </div>
+          <p>
+            <strong>Date :</strong>
+            {{ conf.date }}
+          </p>
+
+          <p>
+            <strong>Lieu :</strong>
+            {{ conf.place }}
+          </p>
+
+          <p>
+            <strong>Places restantes :</strong>
+            {{ placesRestantes(conf) }}
+          </p>
+
+          <p class="details">
+            {{ conf.description }}
+          </p>
+
+          <p class="details">
+            Participants : {{ conf.nbParticipants }}
+          </p>
+
+          <!-- Bouton avec couleur dynamique -->
+          <button
+            class="btn"
+            [class.btn-green]="placesRestantes(conf) >= 10"
+            [class.btn-orange]="placesRestantes(conf) < 10 && placesRestantes(conf) > 0"
+            [class.btn-red]="placesRestantes(conf) === 0"
+            [disabled]="placesRestantes(conf) === 0"
+            (click)="inscrire(conf)">
+
+            {{ placesRestantes(conf) === 0 ? 'Complet' : 'S’inscrire' }}
+
+          </button>
+
+        </article>
+      }
+
+    </div>
   </div>
 </section>
