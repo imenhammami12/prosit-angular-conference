@@ -1,7 +1,7 @@
+
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ZardButtonComponent } from '@/shared/components/button';
-import { ConferenceList } from '../Conference-list/conference-list';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +9,7 @@ import { ConferenceList } from '../Conference-list/conference-list';
   templateUrl: './navbar.html',
 })
 export class Navbar {
+
   protected readonly links = [
     { label: 'Accueil', path: '/', highlight: true },
     { label: 'Profil', path: '/profile', highlight: true },
@@ -16,4 +17,5 @@ export class Navbar {
     { label: 'Amis', path: '/friends', highlight: true },
     { label: 'Notifications', path: '/notifications', highlight: true },
   ];
+
 }
